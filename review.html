@@ -1,0 +1,94 @@
+<html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Leave a Review - AutoHub</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    h1 {
+      color: #e67e22;
+      margin-top: 30px;
+    }
+    form {
+      background: #fff;
+      width: 400px;
+      margin: 30px auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin: 12px 0 5px;
+      text-align: left;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      background: #27ae60;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #219150;
+    }
+    a {
+      display: block;
+      margin-top: 20px;
+      color: #e67e22;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1>⭐ Share Your Experience</h1>
+  <form id="review-form">
+    <label for="name">Your Name</label>
+    <input type="text" id="name" placeholder="Enter your name" required>
+
+    <label for="rating">Rating</label>
+    <select id="rating" required>
+      <option value="">Select rating</option>
+      <option>⭐</option>
+      <option>⭐⭐</option>
+      <option>⭐⭐⭐</option>
+      <option>⭐⭐⭐⭐</option>
+      <option>⭐⭐⭐⭐⭐</option>
+    </select>
+
+    <label for="review">Your Review</label>
+    <textarea id="review" placeholder="Write your review..." required></textarea>
+
+    <button type="submit">Submit Review</button>
+  </form>
+
+  <a href="index.html">⬅ Back to Home</a>
+
+  <script>
+    document.getElementById("review-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("✅ Thank you! Your review has been submitted.");
+      this.reset();
+    });
+  </script>
+</body>
+</html>

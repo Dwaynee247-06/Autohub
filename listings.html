@@ -1,0 +1,126 @@
+<html lang="en">
+<head>
+  <title>Car Listings – AutoHub</title>
+  <style>
+    body {
+      background-color: #ffffff;
+      font-family: 'Verdana', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #1a1a1a;
+    }
+    header {
+      background-color: #3498db;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+    h1 { margin: 0; }
+    .container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 40px 20px;
+      gap: 30px;
+    }
+    .card {
+      width: 300px;
+      background-color: #f9f9f9;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-6px); }
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+    .card-content { padding: 20px; }
+    .card-content h3 {
+      color: #2c3e50;
+      margin: 0 0 10px;
+    }
+    .card-content p {
+      font-size: 15px;
+      color: #555;
+    }
+    .price {
+      color: #e74c3c;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🚗 Available Car Listings</h1>
+    <p>Browse the best deals from verified sellers</p>
+  </header>
+
+  <!-- Search -->
+  <div style="text-align:center; margin:30px 0;">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search cars, brand, features…"
+      style="width:350px; padding:10px; font-size:16px; border-radius:8px; border:1px solid #ccc;"
+      onkeyup="filterListings()"
+      autocomplete="off"
+    >
+  </div>
+
+  <!-- Listings -->
+  <div class="container">
+    <div class="card" data-id="1" onclick="openDetails(this)">
+      <img src="car1.jpg" alt="BMW M5 CS">
+      <div class="card-content">
+        <h3>2022 BMW M5 CS</h3>
+        <p>Petrol | Automatic | 12,000 km</p>
+        <div class="price">₹98.5 Lakhs</div>
+      </div>
+    </div>
+
+    <div class="card" data-id="2" onclick="openDetails(this)">
+      <img src="car2.jpg" alt="Porsche 911 GT3 RS">
+      <div class="card-content">
+        <h3>2021 Porsche 911 GT3 RS</h3>
+        <p>Petrol | Manual | 4,000 km</p>
+        <div class="price">₹2.5 Crore</div>
+      </div>
+    </div>
+
+    <div class="card" data-id="3" onclick="openDetails(this)">
+      <img src="car3.jpg" alt="Audi RS7 ABT">
+      <div class="card-content">
+        <h3>Audi RS7 ABT</h3>
+        <p>Petrol | Automatic | 5,000 km</p>
+        <div class="price">₹68.9 Lakhs</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Search Filter
+    function filterListings() {
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(input) ? '' : 'none';
+      });
+    }
+
+    // Redirect to details page with ID
+    function openDetails(card) {
+      const id = card.getAttribute("data-id");
+      window.location.href = `details.html?id=${id}`;
+    }
+  </script>
+</body>
+</html>
+

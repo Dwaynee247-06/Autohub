@@ -1,0 +1,115 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+  <title>Contact & Support – AutoHub</title>
+  <style>
+    body {
+      background-color: #ffffff;
+      font-family: 'Verdana', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #1a1a1a;
+    }
+    header {
+      background-color: #34495e;
+      color: white;
+      text-align: center;
+      padding: 25px 0;
+    }
+    h1 {
+      margin: 0;
+    }
+    .contact-container {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 30px;
+      background-color: #f4f4f4;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      background-color: #34495e;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #2c3e50;
+    }
+    .info-box {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #555;
+      text-align: center;
+    }
+    .info-box p {
+      margin: 6px 0;
+    }
+    .info-box b {
+      color: #2c3e50;
+    }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>📞 Contact & Support</h1>
+    <p>We're here to help you 24/7</p>
+  </header>
+  <div class="contact-container">
+    <form action="#" method="post" onsubmit="return validateContactForm();">
+      <label>Your Name:</label>
+      <input type="text" name="name" id="name" required>
+      <label>Email Address:</label>
+      <input type="email" name="email" id="email" required>
+      <label>Subject:</label>
+      <input type="text" name="subject" id="subject" required>
+      <label>Your Message:</label>
+      <textarea name="message" id="message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <div class="info-box">
+      <p><b>Email:</b> support@autohub.com</p>
+      <p><b>Phone:</b> +91-9876543210</p>
+      <p><b>Office Hours:</b> Mon–Sat, 9 AM to 7 PM</p>
+    </div>
+  </div>
+  <script>
+    function validateContactForm() {
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!name || !email || !subject || !message) {
+        alert('Please fill in all required fields.');
+        return false;
+      }
+      if (!emailPattern.test(email)) {
+        alert('Please enter a valid email address.');
+        return false;
+      }
+      alert('Message sent successfully!');
+      return false;
+    }
+  </script>
+</body>
+</html>

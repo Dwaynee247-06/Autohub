@@ -1,0 +1,240 @@
+<html lang="en">
+<head>
+  <title>Car Details – AutoHub</title>
+  <style>
+    body {
+      background-color: #ffffff;
+      font-family: 'Verdana', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #1a1a1a;
+    }
+    header {
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 25px 0;
+    }
+    h1 { margin: 0; }
+    .details-container {
+      max-width: 900px;
+      margin: 40px auto;
+      display: flex;
+      gap: 30px;
+      padding: 20px;
+    }
+    .car-image { flex: 1; }
+    .car-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      cursor: zoom-in;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .car-image img.zoomed {
+      transform: scale(2);
+      z-index: 10;
+      cursor: zoom-out;
+      box-shadow: 0 10px 32px 4px rgba(44,62,80,0.30);
+      position: relative;
+    }
+    .car-info {
+      flex: 1.2;
+      background-color: #f4f4f4;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+    .car-info h2 { color: #34495e; margin-top: 0; }
+    .car-info p { margin: 8px 0; font-size: 16px; color: #555; }
+    .price { font-size: 24px; font-weight: bold; color: #e74c3c; margin-top: 15px; }
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 20px;
+      background-color: #2980b9;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .btn:hover { background-color: #216a94; }
+
+    /* Car Features styles */
+    .features-section {
+      max-width: 900px;
+      margin: 40px auto;
+    }
+    .features-section h2 {
+      margin-top: 0;
+      font-size: 25px;
+    }
+    .feature-icons-row {
+      margin-bottom: 16px;
+    }
+    .feature-iconitem {
+      display: flex;
+      align-items: center;
+      margin: 6px 0;
+      font-size: 16px;
+    }
+    .feature-iconitem span {
+      font-size: 22px;
+      margin-right: 12px;
+    }
+    .feature-categories-box {
+      border-radius: 14px;
+      background: #fafafb;
+      box-shadow: 0 2px 8px #ededed;
+      border: 1px solid #f0f0f0;
+      padding: 6px 0;
+    }
+    .feature-category-row {
+      padding: 18px 20px 10px 14px;
+      border-bottom: 1px solid #ececec;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 18px;
+      cursor: default;
+    }
+    .cat-icon {
+      font-size: 22px;
+      margin-right: 13px;
+      min-width: 28px;
+    }
+    .cat-arrow {
+      font-size: 20px;
+      color: #222;
+      opacity: 0.7;
+    }
+    .feature-category-row:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚘 Car Details</h1>
+    <p>Explore full specifications and seller info</p>
+  </header>
+
+  <div class="details-container">
+    <div class="car-image">
+      <img src="" alt="Car Image" id="carImage">
+    </div>
+    <div class="car-info">
+      <h2 id="carTitle">Loading...</h2>
+      <p><strong>Brand:</strong> <span id="carBrand"></span></p>
+      <p><strong>Fuel Type:</strong> <span id="carFuel"></span></p>
+      <p><strong>Transmission:</strong> <span id="carTransmission"></span></p>
+      <p><strong>Year:</strong> <span id="carYear"></span></p>
+      <p><strong>Mileage:</strong> <span id="carMileage"></span></p>
+      <p><strong>Owner:</strong> <span id="carOwner"></span></p>
+      <p><strong>Location:</strong> <span id="carLocation"></span></p>
+      <p class="price" id="carPrice"></p>
+      <a href="contact.html" class="btn">Contact Seller</a>
+    </div>
+  </div>
+
+  <!-- Car Features Section -->
+  <div class="features-section">
+    <h2>Car features</h2>
+    <div class="feature-icons-row">
+      <div class="feature-iconitem"><span>👶</span> ISOFix seats</div>
+      <div class="feature-iconitem"><span>📶</span> Bluetooth</div>
+      <!-- Add more row features here if needed -->
+    </div>
+    <div class="feature-categories-box">
+      <div class="feature-category-row"><span><span class="cat-icon">➕</span>Additional Options</span> <span class="cat-arrow">&#9662;</span></div>
+      <div class="feature-category-row"><span><span class="cat-icon">⚽</span>Interior Features</span> <span class="cat-arrow">&#9662;</span></div>
+      <div class="feature-category-row"><span><span class="cat-icon">🔒</span>Security</span> <span class="cat-arrow">&#9662;</span></div>
+      <div class="feature-category-row"><span><span class="cat-icon">⚙️</span>Engine/Drivetrain/Suspension</span> <span class="cat-arrow">&#9662;</span></div>
+      <div class="feature-category-row"><span><span class="cat-icon">🛣️</span>Driver Convenience</span> <span class="cat-arrow">&#9662;</span></div>
+      <div class="feature-category-row"><span><span class="cat-icon">🚗</span>Exterior Features</span> <span class="cat-arrow">&#9662;</span></div>
+      <div class="feature-category-row"><span><span class="cat-icon">🦺</span>Passive Safety</span> <span class="cat-arrow">&#9662;</span></div>
+      <div class="feature-category-row"><span><span class="cat-icon">🔊</span>Entertainment</span> <span class="cat-arrow">&#9662;</span></div>
+      <div class="feature-category-row"><span><span class="cat-icon">📦</span>Packs</span> <span class="cat-arrow">&#9662;</span></div>
+      <div class="feature-category-row"><span><span class="cat-icon">🛠️</span>Trim</span> <span class="cat-arrow">&#9662;</span></div>
+    </div>
+  </div>
+
+  <script>
+    // Car details
+    const cars = {
+      1: {
+        title: "BMW M5 CS",
+        brand: "BMW",
+        fuel: "Petrol",
+        transmission: "Automatic",
+        year: "2022",
+        mileage: "12,000 km",
+        owner: "First",
+        location: "Mumbai, Maharashtra",
+        price: "₹98.5 Lakhs",
+        img: "car1.jpg"
+      },
+      2: {
+        title: "Porsche 911 GT3 RS",
+        brand: "Porsche",
+        fuel: "Petrol",
+        transmission: "Manual",
+        year: "2021",
+        mileage: "4,000 km",
+        owner: "First",
+        location: "Delhi, India",
+        price: "₹2.5 Crore",
+        img: "car2.jpg"
+      },
+      3: {
+        title: "Audi RS7 ABT",
+        brand: "Audi",
+        fuel: "Petrol",
+        transmission: "Automatic",
+        year: "2022",
+        mileage: "5,000 km",
+        owner: "First",
+        location: "Bangalore, Karnataka",
+        price: "₹68.9 Lakhs",
+        img: "car3.jpg"
+      }
+    };
+
+    // Read ID from query string
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    // Display car info
+    if (cars[id]) {
+      const car = cars[id];
+      document.getElementById("carTitle").textContent = car.title;
+      document.getElementById("carBrand").textContent = car.brand;
+      document.getElementById("carFuel").textContent = car.fuel;
+      document.getElementById("carTransmission").textContent = car.transmission;
+      document.getElementById("carYear").textContent = car.year;
+      document.getElementById("carMileage").textContent = car.mileage;
+      document.getElementById("carOwner").textContent = car.owner;
+      document.getElementById("carLocation").textContent = car.location;
+      document.getElementById("carPrice").textContent = car.price;
+      document.getElementById("carImage").src = car.img;
+    } else {
+      document.querySelector(".details-container").innerHTML = "<h2>Car not found</h2><a href='listings.html'>⬅ Back to Listings</a>";
+    }
+
+    // Zoom Image
+    const carImg = document.getElementById('carImage');
+    carImg.addEventListener('click', function() {
+      this.classList.toggle('zoomed');
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){ carImg.classList.remove('zoomed'); }
+    });
+  </script>
+</body>
+</html>
+	
+

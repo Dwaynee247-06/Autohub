@@ -1,0 +1,102 @@
+<html lang="en">
+<head>
+  <title>Search & Filter – AutoHub</title>
+  <style>
+    body {
+      background: #fff;
+      font-family: 'Verdana', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #1a1a1a;
+    }
+    header {
+      background: #9b59b6;
+      color: #fff;
+      text-align: center;
+      padding: 24px 0;
+    }
+    .search-section {
+      max-width: 600px;
+      margin: 30px auto 0;
+      padding: 24px;
+      border-radius: 12px;
+      background: #f4f4f4;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.09);
+    }
+    #searchInput {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #bbb;
+      border-radius: 8px;
+      font-size: 17px;
+      box-sizing: border-box;
+      margin-bottom: 20px;
+    }
+    .search-card {
+      background: #fff;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px #e2e2e2;
+      padding: 16px 20px;
+      color: #222;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .search-card:hover { transform: translateY(-4px); }
+    .search-card .info { color: #666; font-size: 15px;}
+    .search-card .price { color: #e74c3c; font-weight: bold;}
+    .no-results { text-align:center; color:#999; margin:30px 0;}
+  </style>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🔍 Search Cars </h1>
+    <p>Type anything to search brand/model/fuel/transmission/price</p>
+  </header>
+  <div class="search-section">
+    <input type="text" id="searchInput" placeholder="e.g. BMW, petrol, 2021, automatic" onkeyup="filterCars()" autofocus>
+    <div id="searchResults"></div>
+  </div>
+  <script>
+    // Unified car dataset with ids matching listings/details
+    const cars = [
+      { id: 1, brand: "BMW", model: "M5 CS", fuel: "Petrol", price: "₹98.5 Lakhs", year: 2022, transmission: "Automatic" },
+      { id: 2, brand: "Porsche", model: "911 GT3 RS", fuel: "Petrol", price: "₹2.5 Crore", year: 2021, transmission: "Manual" },
+      { id: 3, brand: "Audi", model: "RS7 ABT", fuel: "Petrol", price: "₹68.9 Lakhs", year: 2022, transmission: "Automatic" },
+      { id: 4, brand: "Ferrari", model: "F8 Tributo", fuel: "Petrol", price: "₹4 Crore", year: 2022, transmission: "Automatic" },
+      { id: 5, brand: "Audi", model: "e-tron", fuel: "Electric", price: "₹1.29 Crore", year: 2023, transmission: "Automatic" },
+      { id: 6, brand: "Tata", model: "Nexon", fuel: "Diesel", price: "₹14 Lakhs", year: 2021, transmission: "Manual" }
+    ];
+
+    function filterCars() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const resultDiv = document.getElementById('searchResults');
+      let matches = cars.filter(car =>
+        Object.values(car).some(val =>
+          String(val).toLowerCase().includes(q)
+        )
+      );
+      if (!matches.length) {
+        resultDiv.innerHTML = '<div class="no-results">No cars found.</div>';
+        return;
+      }
+      resultDiv.innerHTML = matches.map(car => `
+        <div class="search-card" onclick="viewDetails(${car.id})">
+          <b>${car.brand} ${car.model} (${car.year})</b><br>
+          <span class="info">${car.fuel} &nbsp;|&nbsp; ${car.transmission}</span><br>
+          <span class="price">${car.price}</span>
+        </div>
+      `).join('');
+    }
+
+    function viewDetails(id) {
+      window.location.href = "details.html?id=" + id;
+    }
+
+    // Load all cars at start
+    filterCars();
+  </script>
+</body>
+</html>
+

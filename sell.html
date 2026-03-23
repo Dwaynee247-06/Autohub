@@ -1,0 +1,147 @@
+<html lang="en">
+<head>
+  <title>Sell Your Car – AutoHub</title>
+  <style>
+    body {
+      background-color: #ffffff;
+      font-family: 'Verdana', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #1a1a1a;
+    }
+    header {
+      background-color: #e67e22;
+      color: white;
+      text-align: center;
+      padding: 25px 0;
+    }
+    h1 { margin: 0; }
+    .form-box {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 30px;
+      background-color: #f4f4f4;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-top: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      background-color: #e67e22;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #d35400;
+    }
+    .note {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 13px;
+      color: #555;
+    }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>📤 Sell Your Car</h1>
+    <p>List your car on AutoHub and reach thousands of buyers</p>
+  </header>
+  <div class="form-box">
+    <form action="#" method="post" onsubmit="return validateSellForm();">
+      <label>Full Name:</label>
+      <input type="text" id="name" name="name" required>
+      <label>Contact Email:</label>
+      <input type="email" id="email" name="email" required>
+      <label>Phone Number:</label>
+      <input type="tel" id="phone" name="phone" required>
+      <label>Car Brand:</label>
+      <input type="text" id="brand" name="brand" required>
+      <label>Model Name:</label>
+      <input type="text" id="model" name="model" required>
+      <label>Year of Manufacture:</label>
+      <input type="number" id="year" name="year" min="1990" max="2025" required>
+      <label>Fuel Type:</label>
+      <select id="fuel" name="fuel" required>
+        <option>Petrol</option>
+        <option>Diesel</option>
+        <option>Electric</option>
+        <option>CNG</option>
+      </select>
+      <label>Transmission:</label>
+      <select id="transmission" name="transmission" required>
+        <option>Manual</option>
+        <option>Automatic</option>
+      </select>
+      <label>Asking Price (₹):</label>
+      <input type="number" id="price" name="price" required>
+      <label>Car Description:</label>
+      <textarea id="description" name="description" rows="4" placeholder="Mention condition, features, etc." required></textarea>
+      <button type="submit">Submit Listing</button>
+    </form>
+    <div class="note">
+      We’ll contact you within 24 hours to verify and publish your listing.
+    </div>
+  </div>
+  <script>
+    function validateSellForm() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const brand = document.getElementById('brand').value.trim();
+      const model = document.getElementById('model').value.trim();
+      const year = parseInt(document.getElementById('year').value, 10);
+      const fuel = document.getElementById('fuel').value;
+      const trans = document.getElementById('transmission').value;
+      const price = parseInt(document.getElementById('price').value, 10);
+      const desc  = document.getElementById('description').value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const phonePattern = /^[0-9]{10,14}$/;
+      if (!name || !email || !phone || !brand || !model || !year || !fuel || !trans || !price || !desc) {
+        alert('Please fill in all required fields.');
+        return false;
+      }
+      if (!emailPattern.test(email)) {
+        alert('Please enter a valid email address.');
+        return false;
+      }
+      if (!phonePattern.test(phone)) {
+        alert('Please enter a valid phone number (numbers only, at least 10 digits).');
+        return false;
+      }
+      if (year < 1990 || year > 2025) {
+        alert('Please enter a valid year (1990-2025).');
+        return false;
+      }
+      if (price <= 0) {
+        alert('Please enter a valid asking price.');
+        return false;
+      }
+      if (desc.length < 10) {
+        alert('Please enter a more detailed car description.');
+        return false;
+      }
+      alert('Your listing has been submitted!');
+      return false;
+    }
+  </script>
+</body>
+</html>
